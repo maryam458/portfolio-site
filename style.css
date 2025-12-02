@@ -1,262 +1,147 @@
-/* ===== Base Reset ===== */
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: radial-gradient(circle at top left, #ffdef8 0, #d5f1ff 40%, #e8ffe6 85%, #fff8d1 100%);
-    color: #1b1b2f;
-}
-
-/* SECTION BACKGROUND IMAGES */
-.section-img {
-    width: 100%;
-    border-radius: 14px;
-    margin-bottom: 1rem;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-}
-
-/* CARD STYLING */
-.card {
-    background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,245,255,0.93));
-    border-radius: 20px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border: 1px solid rgba(150,150,255,0.25);
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-}
-
-/* Neon glow corner effect */
-.card::before {
-    content: "";
-    position: absolute;
-    inset: -50%;
-    background:
-       radial-gradient(circle at 10% 10%, rgba(255,0,128,0.18), transparent 65%),
-       radial-gradient(circle at 90% 90%, rgba(0,255,200,0.18), transparent 65%),
-       radial-gradient(circle at 50% 0%, rgba(0,128,255,0.18), transparent 60%);
-    z-index: -1;
-}
-
-/* HEADER */
-header {
-    background: url('hero-tech.png') center/cover no-repeat;
-    padding: 2.5rem 0;
-    color: white;
-    text-shadow: 0 3px 8px rgba(0,0,0,0.6);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-}
-
-.header-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 1.25rem;
+/* ===== Contact Form Styles ===== */
+.form-row {
+    margin-bottom: 0.9rem;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
 }
 
-nav a {
-    color: white;
-    margin-left: 1.3rem;
-    font-size: 1rem;
-    text-decoration: none;
+.form-row label {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.required {
+    color: #dc2626;
+}
+
+.form-row input,
+.form-row textarea {
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.9);
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.45);
+}
+
+.button-main {
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
     font-weight: 600;
-}
-
-nav a:hover {
-    color: #ffe375;
-}
-
-/* TEXT STYLING */
-h2 {
-    margin-top: 0;
-    color: #162b4b;
-}
-
-h3 {
-    color: #223f73;
-}
-
-/* PROFILE IMAGE */
-.profile-img {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
-    border: 4px solid white;
-    background: linear-gradient(120deg, #ffb9dc, #a1d6ff);
-}
-
-/* PROJECT GRID */
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 1.5rem;
-}
-
-.project-card {
-    border-radius: 16px;
-    padding: 1.3rem;
-    background: url('code-bg.jpg') center/cover no-repeat;
-    background-blend-mode: overlay;
-    background-color: rgba(255,255,255,0.75);
-    color: #1a1f36;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    border: 1px solid rgba(0,0,0,0.1);
-}
-
-/* CONTACT DECOR */
-.contact-banner {
-    width: 100%;
-    border-radius: 14px;
-    margin-bottom: 1rem;
+    background: linear-gradient(120deg, #4f46e5, #ec4899);
+    color: white;
     box-shadow: 0 6px 18px rgba(0,0,0,0.2);
 }
 
-/* MOBILE */
-@media (max-width: 768px) {
-    .header-inner {
-        flex-direction: column;
-        text-align: center;
-    }
-    nav a {
-        margin: 0.5rem;
-    }
-}
-/* ===== Base Reset ===== */
-* {
-    box-sizing: border-box;
+.button-main:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 9px 25px rgba(0,0,0,0.25);
 }
 
-body {
-    margin: 0;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: radial-gradient(circle at top left, #ffdef8 0, #d5f1ff 40%, #e8ffe6 85%, #fff8d1 100%);
-    color: #1b1b2f;
+.error-message {
+    color: #b91c1c;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    min-height: 1em;
 }
 
-/* SECTION BACKGROUND IMAGES */
-.section-img {
-    width: 100%;
-    border-radius: 14px;
-    margin-bottom: 1rem;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+.success-message {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: #065f46;
+    background: #d1fae5;
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+}
+/* ===== Theme Toggle Button ===== */
+.theme-toggle {
+    margin-left: 0.75rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.7);
+    background: rgba(15,23,42,0.25);
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
 }
 
-/* CARD STYLING */
-.card {
-    background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,245,255,0.93));
-    border-radius: 20px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border: 1px solid rgba(150,150,255,0.25);
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+.theme-toggle:hover {
+    background: rgba(15,23,42,0.5);
 }
 
-/* Neon glow corner effect */
-.card::before {
-    content: "";
-    position: absolute;
-    inset: -50%;
+/* ===== Dark Mode Overrides ===== */
+
+body.dark-mode {
+    background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+    color: #e5e7eb;
+}
+
+body.dark-mode header {
+    background: #020617;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+}
+
+body.dark-mode .card {
+    background: radial-gradient(circle at top left, #0f172a, #020617);
+    border-color: rgba(148,163,184,0.4);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.9);
+}
+
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #e5e7eb;
+}
+
+body.dark-mode nav a {
+    color: #e5e7eb;
+}
+
+body.dark-mode nav a:hover {
+    color: #facc15;
+}
+
+/* Inputs / textareas in dark mode */
+body.dark-mode .form-row input,
+body.dark-mode .form-row textarea {
+    background: #020617;
+    color: #e5e7eb;
+    border-color: #475569;
+}
+
+body.dark-mode .form-row input:focus,
+body.dark-mode .form-row textarea:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 2px rgba(168,85,247,0.5);
+}
+
+body.dark-mode .card::before {
+    /* darker glow */
     background:
-       radial-gradient(circle at 10% 10%, rgba(255,0,128,0.18), transparent 65%),
-       radial-gradient(circle at 90% 90%, rgba(0,255,200,0.18), transparent 65%),
-       radial-gradient(circle at 50% 0%, rgba(0,128,255,0.18), transparent 60%);
-    z-index: -1;
+       radial-gradient(circle at 10% 10%, rgba(88,28,135,0.5), transparent 60%),
+       radial-gradient(circle at 90% 90%, rgba(8,47,73,0.5), transparent 60%),
+       radial-gradient(circle at 50% 0%, rgba(55,65,81,0.6), transparent 60%);
 }
 
-/* HEADER */
-header {
-    background: url('hero-tech.png') center/cover no-repeat;
-    padding: 2.5rem 0;
-    color: white;
-    text-shadow: 0 3px 8px rgba(0,0,0,0.6);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+body.dark-mode .project-card {
+    background: linear-gradient(135deg, #020617, #0f172a);
+    border-color: rgba(148,163,184,0.5);
+    color: #e5e7eb;
 }
 
-.header-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 1.25rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+body.dark-mode .success-message {
+    background: #064e3b;
+    color: #bbf7d0;
 }
 
-nav a {
-    color: white;
-    margin-left: 1.3rem;
-    font-size: 1rem;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-nav a:hover {
-    color: #ffe375;
-}
-
-/* TEXT STYLING */
-h2 {
-    margin-top: 0;
-    color: #162b4b;
-}
-
-h3 {
-    color: #223f73;
-}
-
-/* PROFILE IMAGE */
-.profile-img {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
-    border: 4px solid white;
-    background: linear-gradient(120deg, #ffb9dc, #a1d6ff);
-}
-
-/* PROJECT GRID */
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 1.5rem;
-}
-
-.project-card {
-    border-radius: 16px;
-    padding: 1.3rem;
-    background: url('code-bg.jpg') center/cover no-repeat;
-    background-blend-mode: overlay;
-    background-color: rgba(255,255,255,0.75);
-    color: #1a1f36;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    border: 1px solid rgba(0,0,0,0.1);
-}
-
-/* CONTACT DECOR */
-.contact-banner {
-    width: 100%;
-    border-radius: 14px;
-    margin-bottom: 1rem;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-    .header-inner {
-        flex-direction: column;
-        text-align: center;
-    }
-    nav a {
-        margin: 0.5rem;
-    }
+body.dark-mode .error-message {
+    color: #fecaca;
 }

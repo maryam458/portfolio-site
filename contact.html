@@ -18,16 +18,22 @@
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
         </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">🌞 Light</button>
     </div>
 </header>
 
 <div class="page-wrap">
     <main>
+        <!-- Tech image banner (optional if you already have one) -->
+        <img src="contact-tech.png" class="section-img" alt="Tech Contact Image">
+
+        <!-- Intro card -->
         <section class="card">
-            <h2>Get in Touch</h2>
+            <h2>📬 Get in Touch</h2>
             <p>
                 If you’d like to talk about my work, my journey at MSU Denver, or potential opportunities,
-                you can reach me here:
+                you can reach me directly by email or by using the contact form below.
             </p>
             <ul class="contact-list">
                 <li><strong>Email:</strong>
@@ -39,20 +45,124 @@
             </ul>
         </section>
 
+        <!-- ✅ Interactive Contact Form with JavaScript Validation -->
         <section class="card">
-            <h2>About This Portfolio</h2>
+            <h2>🧩 Contact Form (Interactive App)</h2>
             <p>
-                I created this portfolio as part of a Personal Learning/Experience project. It started as
-                a simple assignment, but it became more than that: a place where I can tell my story as a
-                first-generation computer science student and track my growth over time.
+                This form includes client-side validation written in JavaScript. It checks for required fields,
+                validates email format, and gives feedback messages without reloading the page.
             </p>
+
+            <form id="contact-form" novalidate>
+                <div class="form-row">
+                    <label for="name">Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Your full name">
+                    <div class="error-message" id="name-error"></div>
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                    <div class="error-message" id="email-error"></div>
+                </div>
+
+                <div class="form-row">
+                    <label for="message">Message <span class="required">*</span></label>
+                    <textarea id="message" name="message" rows="4" placeholder="Write your message here..."></textarea>
+                    <div class="error-message" id="message-error"></div>
+                </div>
+
+                <button type="submit" class="button-main">Send Message</button>
+
+                <div id="form-success" class="success-message" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>About This Feature</h2>
             <p>
-                My plan is to keep updating this site as I complete more courses, build more projects,
-                and gain experience through internships, campus work, and community involvement.
+                This contact form is part of my learning experience in
+                <strong>Using GenAI to Write App Code</strong>. I used Generative AI (ChatGPT)
+                to help me design and debug the JavaScript logic that validates this form,
+                including checking required fields, validating email format with a regular
+                expression, and displaying real-time feedback. The goal was to go beyond a static
+                HTML/CSS page and implement interactive behavior with functional application code.
             </p>
         </section>
     </main>
 </div>
+
+<!-- ✅ JavaScript Application Code: Contact Form Validation -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("contact-form");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const messageInput = document.getElementById("message");
+
+    const nameError = document.getElementById("name-error");
+    const emailError = document.getElementById("email-error");
+    const messageError = document.getElementById("message-error");
+    const successBox = document.getElementById("form-success");
+
+    function clearErrors() {
+        nameError.textContent = "";
+        emailError.textContent = "";
+        messageError.textContent = "";
+        successBox.textContent = "";
+    }
+
+    function validateEmail(email) {
+        // Simple email pattern to demonstrate logic; not “perfect”, but adequate for this app.
+        const pattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+        return pattern.test(email);
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent page reload
+        clearErrors();
+
+        let isValid = true;
+
+        const nameValue = nameInput.value.trim();
+        const emailValue = emailInput.value.trim();
+        const messageValue = messageInput.value.trim();
+
+        // Validate name
+        if (nameValue.length === 0) {
+            nameError.textContent = "Please enter your name.";
+            isValid = false;
+        } else if (nameValue.length < 2) {
+            nameError.textContent = "Name should be at least 2 characters.";
+            isValid = false;
+        }
+
+        // Validate email
+        if (emailValue.length === 0) {
+            emailError.textContent = "Please enter your email.";
+            isValid = false;
+        } else if (!validateEmail(emailValue)) {
+            emailError.textContent = "Please enter a valid email address.";
+            isValid = false;
+        }
+
+        // Validate message
+        if (messageValue.length === 0) {
+            messageError.textContent = "Please enter a message.";
+            isValid = false;
+        } else if (messageValue.length < 10) {
+            messageError.textContent = "Message should be at least 10 characters.";
+            isValid = false;
+        }
+
+        if (isValid) {
+            // In a real app, here we would send the data to a server.
+            successBox.textContent = "Thank you! Your message passed validation (demo only).";
+            form.reset();
+        }
+    });
+});
+</script>
+
 </body>
 </html>
-
