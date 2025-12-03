@@ -4,36 +4,9 @@
     <meta charset="UTF-8">
     <title>Contact | Maryam Ahmadi</title>
     <link rel="stylesheet" href="style.css">
-    <!-- AI CHATBOT -->
-<button id="chatbot-toggle" class="chatbot-toggle">
-  💬 Chat with AI
-</button>
 
-<div id="chatbot-window" class="chatbot-window">
-  <div class="chatbot-header">
-    <span>AI Portfolio Assistant</span>
-    <button id="chatbot-close" aria-label="Close chatbot">&times;</button>
-  </div>
-
-  <div id="chatbot-messages" class="chatbot-messages">
-    <div class="chatbot-message bot">
-      Hi! I’m your AI assistant 🤖 Ask me about my projects, skills, or how to contact me.
-    </div>
-  </div>
-
-  <form id="chatbot-form" class="chatbot-input-area">
-    <input
-      id="chatbot-input"
-      type="text"
-      placeholder="Type your question..."
-      autocomplete="off"
-    />
-    <button type="submit">Send</button>
-  </form>
-</div>
-
-<!-- existing -->
-<script src="script.js" defer></script>
+    <!-- Load your main JS (dark mode, animations, chatbot, etc.) -->
+    <script src="script.js" defer></script>
 </head>
 <body>
 <header>
@@ -122,6 +95,34 @@
     </main>
 </div>
 
+<!-- ✅ AI CHATBOT (moved into the BODY, not inside <head>) -->
+<button id="chatbot-toggle" class="chatbot-toggle">
+  💬 Chat with AI
+</button>
+
+<div id="chatbot-window" class="chatbot-window">
+  <div class="chatbot-header">
+    <span>AI Portfolio Assistant</span>
+    <button id="chatbot-close" aria-label="Close chatbot">&times;</button>
+  </div>
+
+  <div id="chatbot-messages" class="chatbot-messages">
+    <div class="chatbot-message bot">
+      Hi! I’m your AI assistant 🤖 Ask me about my projects, skills, or how to contact me.
+    </div>
+  </div>
+
+  <form id="chatbot-form" class="chatbot-input-area">
+    <input
+      id="chatbot-input"
+      type="text"
+      placeholder="Type your question..."
+      autocomplete="off"
+    />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
 <!-- ✅ JavaScript Application Code: Contact Form Validation -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -143,8 +144,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function validateEmail(email) {
-        // Simple email pattern to demonstrate logic; not “perfect”, but adequate for this app.
-        const pattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+        // Simple email pattern to demonstrate logic
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return pattern.test(email);
     }
 

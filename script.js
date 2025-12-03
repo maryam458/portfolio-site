@@ -30,7 +30,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const chatbotInput = document.getElementById("chatbot-input");
   const chatbotMessages = document.getElementById("chatbot-messages");
 
-  if (!chatbotToggle || !chatbotWindow) return;
+  // If chatbot HTML is not on this page, stop (prevents errors)
+  if (!chatbotToggle || !chatbotWindow || !chatbotForm || !chatbotInput || !chatbotMessages) {
+    return;
+  }
 
   function addMessage(sender, text) {
     const msg = document.createElement("div");
