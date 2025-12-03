@@ -145,3 +145,99 @@ body.dark-mode .success-message {
 body.dark-mode .error-message {
     color: #fecaca;
 }
+/* -------- CHATBOT WIDGET -------- */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index: 999;
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 320px;
+  max-height: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 998;
+}
+
+.chatbot-window.open {
+  display: flex;
+}
+
+.chatbot-header {
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.chatbot-header button {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 0.8rem;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chatbot-message {
+  margin-bottom: 0.2rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  max-width: 85%;
+}
+
+.chatbot-message.user {
+  align-self: flex-end;
+  background: #e0f0ff;
+}
+
+.chatbot-message.bot {
+  align-self: flex-start;
+  background: #f2f2f2;
+}
+
+.chatbot-input-area {
+  display: flex;
+  padding: 0.6rem;
+  border-top: 1px solid #ddd;
+  gap: 0.4rem;
+}
+
+.chatbot-input-area input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+}
+
+.chatbot-input-area button {
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
